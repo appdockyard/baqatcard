@@ -1,4 +1,4 @@
-const V='1.5.3';
+const V='1.6.0';
 const CACHE='baqat-customer-'+V;
 const ASSETS=['./','./index.html','./manifest.json','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',function(e){
