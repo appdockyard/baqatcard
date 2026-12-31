@@ -58,11 +58,12 @@ header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px
 main{padding:14px 0 6px}
 
 /* lists */
-.net{display:flex;flex-direction:column;gap:9px}
-.net a{display:flex;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 12px;box-shadow:var(--sh)}
-.net a:active{transform:scale(.99)}
-.net img{width:44px;height:44px;flex:none;object-fit:contain;background:#fff;border-radius:12px;padding:3px;border:1px solid var(--line)}
-.net .nm{flex:1;font-size:15px;font-weight:700}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-rows:minmax(96px,1fr);min-height:calc(100dvh - 200px)}
+.ngrid a,.ngrid .cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 6px;box-shadow:var(--sh);min-width:0}
+.ngrid a:active{transform:scale(.98)}
+.ngrid img{width:54px;height:54px;flex:none;object-fit:contain;background:#fff;border-radius:12px;padding:2px}
+.ngrid .nm{font-size:12.5px;font-weight:700;text-align:center;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ngrid .cell img{width:62px;height:62px;padding:0;border-radius:14px}
 .chev{color:var(--mut);display:flex;flex:none}
 .chev svg{width:17px;height:17px}
 .cats{display:flex;flex-direction:column;gap:10px}
@@ -73,25 +74,22 @@ main{padding:14px 0 6px}
 
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 10px;margin-bottom:10px;box-shadow:var(--sh)}
-.ctop{display:flex;align-items:center;gap:8px}
-.ctop h3{margin:0;flex:1;min-width:0;font-size:15.5px;font-weight:800;line-height:1.3}
-.save{background:var(--goldbg);color:var(--gold);font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;direction:ltr}
-.specs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0}
-.sp{background:var(--soft);border-radius:10px;padding:5px 8px;min-width:0}
+.card h3{margin:0 0 9px;font-size:15.5px;font-weight:800;line-height:1.3}
+.cbody{display:flex;flex-direction:row-reverse;gap:10px;align-items:stretch}
+.feats{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.sp{background:var(--soft);border-radius:10px;padding:6px 9px;min-width:0}
 .sp span{display:block;font-size:10.5px;color:var(--mut);line-height:1.35}
-.sp b{display:block;font-size:12.8px;font-weight:700;line-height:1.4;word-wrap:break-word}
-.sp.wide{grid-column:1/-1}
-.price{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);margin-top:10px;padding-top:9px}
-.pb .pl{display:block;font-size:11px;color:var(--mut);line-height:1.3}
-.pb .pv{display:flex;align-items:baseline;gap:3px}
-.pb .pv b{font-size:22px;font-weight:800;line-height:1.1}
-.pb .pv i{font-style:normal;font-size:11.5px}
-.pb.sell{text-align:start}
-.pb.sell .pv b{color:var(--acc)}
-.pb.sell .pv i{color:var(--acc)}
-.pb.off{text-align:end}
-.pb.off .pv b{font-size:15px;font-weight:700;color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}
-.pb.off .pv i{color:var(--mut)}
+.sp b{display:block;font-size:13px;font-weight:700;line-height:1.4;word-wrap:break-word}
+.pcol{flex:none;width:108px;display:flex;flex-direction:column;justify-content:center;gap:7px;text-align:center;border-inline-start:1px dashed var(--line);padding-inline-start:9px}
+.pcol .row{display:flex;flex-direction:column;gap:0}
+.pcol .lbl{font-size:10.5px;color:var(--mut);line-height:1.3}
+.pcol .off{font-size:14px;font-weight:700;color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}
+.pcol .disc{font-size:13.5px;font-weight:800;color:var(--gold);direction:ltr}
+.pcol .sell{font-size:27px;font-weight:800;color:var(--acc);line-height:1.05;white-space:nowrap}
+.pcol .sell i{font-style:normal;font-size:11px;font-weight:600;margin-inline-start:2px}
+.cmeta{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+.cmeta div{display:flex;gap:5px;font-size:12px;color:var(--mut);line-height:1.5}
+.cmeta b{color:var(--ink);font-weight:600}
 details.cty{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px}
 details.cty summary{cursor:pointer;font-size:12px;color:var(--acc);font-weight:600;list-style:none}
 details.cty summary::-webkit-details-marker{display:none}
@@ -147,6 +145,7 @@ const SELL_AR='سعر البيع';
 const UPDATED={ar:'آخر تحديث',en:'Updated',ur:'تازہ کاری',bn:'হালনাগাদ',hi:'अपडेट',am:'ዝማኔ'};
 const APPAR={Facebook:'فيسبوك',YouTube:'يوتيوب',WhatsApp:'واتساب',Snapchat:'سناب شات',Telegram:'تليجرام',Twitter:'تويتر',Instagram:'إنستقرام',Jaco:'جاكو'};
 const NEAR=3;
+const DISC={ar:'الخصم',en:'Discount',ur:'رعایت',bn:'ছাড়',hi:'छूट',am:'ቅናሽ'};
 const KEY='bqc_lang';
 let LANG='';
 try{LANG=localStorage.getItem(KEY)||'';}catch(e){}
@@ -197,34 +196,35 @@ function title(o){
 }
 function card(o){
   const off=+o[5],sell=+o[6],save=off-sell,hasName=!!o[1];
-  const items=[];
   const calls=fmtCalls(o[2]),data=fmtData(o[3]),soc=fmtSocial(o[4]),val=fmtVal(o[7]);
-  if(calls)items.push([t('calls'),calls]);
-  if(data&&hasName)items.push([t('data'),data]);
-  if(soc)items.push([t('social'),soc]);
-  if(val)items.push([t('f_valid'),val]);
+  const showOff=save>NEAR;
+  let feats='';
+  if(calls)feats+='<div class="sp"><span>'+esc(t('calls'))+'</span><b>'+esc(calls)+'</b></div>';
+  if(data&&hasName)feats+='<div class="sp"><span>'+esc(t('data'))+'</span><b>'+esc(data)+'</b></div>';
+  if(soc)feats+='<div class="sp"><span>'+esc(t('social'))+'</span><b>'+esc(soc)+'</b></div>';
+  let meta='';
+  if(val)meta+='<div><span>'+esc(t('f_valid'))+':</span><b>'+esc(val)+'</b></div>';
   if(o[8]){
     const apps=String(o[8]).split(';').filter(Boolean).map(appName).join(LANG==='ar'?'، ':', ');
-    if(apps)items.push([t('apps_incl'),apps,1]);
+    if(apps)meta+='<div><span>'+esc(t('apps_incl'))+':</span><b>'+esc(apps)+'</b></div>';
   }
-  let specs='';
-  items.forEach(function(it,i){
-    const wide=it[2]||(items.length>1&&i===items.length-1&&items.length%2===1);
-    specs+='<div class="sp'+(wide?' wide':'')+'"><span>'+esc(it[0])+'</span><b>'+esc(it[1])+'</b></div>';
-  });
   let cty='';
   if(o[9]&&o[9].length){
     const names=o[9].map(ctryName).join(LANG==='ar'?'، ': ', ');
     cty='<details class="cty"><summary>'+esc(t('countries'))+' ('+o[9].length+')</summary><div>'+esc(names)+'</div></details>';
   }
-  const showOff=save>NEAR;
   return '<article class="card">'
-    +'<div class="ctop"><h3>'+esc(title(o))+'</h3>'+(showOff?'<span class="save">-'+save+' '+esc(t('cur'))+'</span>':'')+'</div>'
-    +(specs?'<div class="specs">'+specs+'</div>':'')
-    +'<div class="price">'
-      +'<div class="pb sell"><span class="pl">'+esc(sellLabel())+'</span><div class="pv"><b>'+sell+'</b><i>'+esc(t('cur'))+'</i></div></div>'
-      +(showOff?'<div class="pb off"><span class="pl">'+esc(t('f_official'))+'</span><div class="pv"><b>'+off+'</b><i>'+esc(t('cur'))+'</i></div></div>':'')
-    +'</div>'+cty
+    +'<h3>'+esc(title(o))+'</h3>'
+    +'<div class="cbody">'
+      +'<div class="pcol">'
+        +(showOff?'<div class="row"><span class="lbl">'+esc(t('f_official'))+'</span><span class="off">'+off+'</span></div>':'')
+        +(showOff?'<div class="row"><span class="lbl">'+esc(DISC[LANG]||DISC.en)+'</span><span class="disc">-'+save+'</span></div>':'')
+        +'<div class="row"><span class="lbl">'+esc(sellLabel())+'</span><span class="sell">'+sell+'<i>'+esc(t('cur'))+'</i></span></div>'
+      +'</div>'
+      +'<div class="feats">'+feats+'</div>'
+    +'</div>'
+    +(meta?'<div class="cmeta">'+meta+'</div>':'')
+    +cty
   +'</article>';
 }
 function byId(id){for(let i=0;i<DATA.co.length;i++)if(DATA.co[i].id===id)return DATA.co[i];return null;}
@@ -243,8 +243,9 @@ function render(){
   if(!cid){
     setHead({t:t('app')+' - '+'هواوي السعودية',s:''});
     let g='';
-    DATA.co.forEach(function(c){g+='<a href="#/'+c.id+'"><img src="'+(LOGO[c.id]||'')+'" alt="'+esc(coName(c))+'"><span class="nm">'+esc(coName(c))+'</span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span></a>';});
-    v.innerHTML='<div class="net">'+g+'</div>';
+    DATA.co.forEach(function(c){g+='<a href="#/'+c.id+'"><img src="'+(LOGO[c.id]||'')+'" alt="'+esc(coName(c))+'"><span class="nm">'+esc(coName(c))+'</span></a>';});
+    g+='<div class="cell"><img src="'+document.querySelector('.splash img').src+'" alt=""></div>';
+    v.innerHTML='<div class="ngrid">'+g+'</div>';
   } else {
     const c=byId(cid);
     if(!c){location.hash='';return;}
